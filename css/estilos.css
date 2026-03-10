@@ -1,0 +1,222 @@
+/* fuente general de la pagina */
+body{
+    padding-top: 50px;
+    font-family: 'Poppins', sans-serif;
+    background-color: #dbeeff;
+    color: #0b1d3a;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+/* modo oscuro general */
+.dark-mode{
+    background-color: #0b1d3a;
+    color: #e6f2ff;
+}
+
+/* marca neuroreto en navbar */
+.marca-neuroreto{
+    color:#0b1d3a !important;
+    font-weight:bold;
+}
+
+.dark-mode .marca-neuroreto{
+    color:white !important;
+}
+
+/* navbar */
+.navbar-pers .nav-link:hover{
+    color: #ffd900 !important;
+    transform: scale(1.10);
+    transition: 0.3s;
+}
+
+body .navbar{
+    background-color: #b8ddff !important;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+.dark-mode .navbar{
+    background-color: #08142a !important;
+}
+
+.dark-mode .nav-link{
+    color: #e6f2ff !important;
+}
+
+
+/* botones principales */
+.boton{
+    background-color: #b8ddff;
+    color: black;
+    transform: scale(1.20);
+    transition: 0.3s;
+}
+
+.boton:hover{
+    transform: scale(1.50);
+    filter: brightness(120%);
+}
+
+/* boton en modo oscuro */
+.dark-mode .boton{
+    background-color: rgb(11, 11, 32);
+    color: white;
+}
+
+
+
+/* botones de categorias */
+.boton-categoria{
+    transition: background-color 0.4s, color 0.4s;;
+}
+
+.boton-categoria:hover{
+    transform: scale(1.05);
+    filter: brightness(0.85);
+}
+
+
+
+/* respuesta seleccionada en quiz */
+.respuesta-seleccionada{
+    background-color: #198754 !important;
+    color: white;
+}
+
+
+
+/* tarjeta informativa */
+.info{
+    display: inline-block;
+    background-color: #b8ddff;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-align: center;
+    transition: 0.3s;
+    transform: scale(1);
+}
+
+.info:hover{
+    transform: scale(1.05);
+    filter: brightness(110%);
+}
+
+.dark-mode .info{
+    background-color: rgb(33, 39, 92);
+    color: white;
+}
+
+
+
+/* tarjetas */
+.card{
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: #ffffff;
+    color: #0b1d3a;
+    transition: background-color 0.4s, color 0.4s;;
+}
+
+.dark-mode .card{
+    background-color: #132b55;
+    color: white;
+}
+
+
+
+/* imagenes de tarjetas */
+.card-img-top{
+    height: 250px;
+    object-fit: cover;
+}
+
+
+
+/* carrusel */
+.carousel-item{
+    aspect-ratio: 16 / 9;
+    max-height: 1080px;
+}
+
+.carousel-item img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+
+/* seccion informativa */
+.info-section{
+    padding: 50px 20px;
+    text-align: center;
+}
+
+
+
+/* contenedor de contenido */
+.contenido{
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+
+
+/* lista centrada */
+.lista-centrada{
+    display: inline-block;
+    text-align: left;
+    margin-top: 15px;
+}
+
+
+
+
+
+
+/* footer modo claro */
+.footer-pers{
+    background-color:#b8ddff;
+    color:#0b1d3a;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+
+
+/* acordeon del footer claro */
+.footer-pers .accordion-button{
+    background-color:#d6ebff;
+    color:#0b1d3a;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+.footer-pers .accordion-body{
+    background-color:#ffffff;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+
+
+/* footer modo oscuro */
+.dark-mode .footer-pers{
+    background-color:#08142a;
+    color:#e6f2ff;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+
+
+/* acordeon del footer oscuro */
+.dark-mode .accordion-button{
+    background-color:#132b55;
+    color:white;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+.dark-mode .accordion-body{
+    background-color:#0b1d3a;
+    color:white;
+    transition: background-color 0.4s, color 0.4s;
+}

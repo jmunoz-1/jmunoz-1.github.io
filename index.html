@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NeuroReto. curiosidades y retos sobre el mundo y la ciencia">
+    <meta name="keywords" content="quiz, curiosidades, ciencia, retos, cultura general">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Javier Muñoz">
+    <title>NeuroReto</title>
+
+    <!-- link bootstrap css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- icono de la pagina -->
+    <link rel="icon" type="image/x-icon" href="imagenes/paginalogo.png">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- referencia a estilos -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    </section>
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg navbar-pers fixed-top">
+
+        <div class="container-fluid">
+
+            <a class="navbar-brand marca-neuroreto" href="index.html">
+                <img src="imagenes/paginalogo.png" alt="Logo" width="30" height="24"
+                    class="d-inline-block align-text-top">
+                NeuroReto
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+
+                <!-- Links -->
+                <ul class="navbar-nav">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="noticias.html">noticias</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="enlaces.html">enlaces</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contactenos.html">contactenos</a>
+                    </li>
+
+                </ul>
+
+
+                <!-- Redes -->
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://instagram.com" target="_blank">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://facebook.com" target="_blank">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://twitter.com" target="_blank">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+                    </li>
+
+                </ul>
+
+                <!-- Boton modo -->
+                <button onclick="cambiarModo()" class="btn btn-outline-primary ms-3">
+                    <i class="bi bi-moon"></i>
+                    <i class="bi bi-sun"></i>
+                </button>
+
+            </div>
+        </div>
+    </nav>
+
+
+
+    <!-- seccion principal -->
+    <div class="container mt-5">
+
+        <!-- pantalla de inicio -->
+        <div id="pantalla-inicio" class="text-center">
+
+            <h1 class="">Bienvenido a NeuroReto</h1>
+            <h5 class="">¿Listo para poner a prueba tu conocimiento?</h5>
+            <p class="">Presiona el botón para comenzar</p>
+
+            <br>
+            <button class="btn btn-primary boton" onclick="confirmarInicio()">
+                Comenzar
+            </button>
+
+        </div>
+
+
+        <!-- modal -->
+        <div class="modal fade" id="modalCategoria" data-bs-backdrop="static" data-bs-keyboard="false">
+
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header text-dark">
+                        <h5 class="modal-title">Selecciona una categoría</h5>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body text-center text-dark">
+
+                        <p>Elige el tipo de preguntas que deseas responder</p>
+
+                        <div class="d-grid gap-3">
+
+                            <button class="btn btn-primary boton-categoria" data-bs-dismiss="modal"
+                                onclick="iniciarQuiz('general')">
+                                Cultura General
+                            </button>
+
+                            <button class="btn btn-success boton-categoria" data-bs-dismiss="modal"
+                                onclick="iniciarQuiz('ciencia')">
+                                Ciencia
+                            </button>
+
+                            <button class="btn btn-warning boton-categoria" data-bs-dismiss="modal"
+                                onclick="iniciarQuiz('historia')">
+                                Historia
+                            </button>
+
+                            <button class="btn btn-info boton-categoria" data-bs-dismiss="modal"
+                                onclick="iniciarQuiz('tecnologia')">
+                                Tecnología
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- quiz -->
+        <div id="pantalla-quiz" class="card p-4 shadow d-none">
+
+            <h5 id="numero-pregunta"></h5>
+
+            <h4 id="texto-pregunta" class="mb-4"></h4>
+
+            <div class="d-grid gap-2">
+
+                <button class="btn btn-outline-primary" onclick="seleccionarRespuesta(0)" id="opcion0"></button>
+                <button class="btn btn-outline-primary" onclick="seleccionarRespuesta(1)" id="opcion1"></button>
+                <button class="btn btn-outline-primary" onclick="seleccionarRespuesta(2)" id="opcion2"></button>
+                <button class="btn btn-outline-primary" onclick="seleccionarRespuesta(3)" id="opcion3"></button>
+
+            </div>
+
+            <button class="btn btn-success mt-4" onclick="siguientePregunta()">
+                Siguiente
+            </button>
+
+        </div>
+
+
+        <!-- resultado -->
+        <div id="pantalla-resultado" class="text-center d-none ">
+
+            <h2>Resultado Final</h2>
+
+            <h3 id="puntaje-final"></h3>
+
+            <p id="mensaje-final"></p>
+
+            <button class="btn btn-primary" onclick="reiniciarQuiz()">
+                Intentar de nuevo
+            </button>
+
+        </div>
+
+
+        <!-- carrusel -->
+        <br><br><br>
+
+        <div id="carouselExampleIndicators" class="carousel slide carousel-fade" data-bs-ride="carousel"
+            data-bs-interval="5000">
+
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0"
+                    class="active"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></button>
+            </div>
+
+            <div class="carousel-inner rounded mb-4">
+
+                <div class="carousel-item active">
+                    <img src="imagenes/10 preg.jpg" class="d-block w-100 img-fluid" alt="imagen">
+                </div>
+
+                <div class="carousel-item">
+                    <img src="imagenes/sabq 1.jpg" class="d-block w-100 img-fluid" alt="imagen">
+                </div>
+
+                <div class="carousel-item">
+                    <img src="imagenes/sabq 2.jpg" class="d-block w-100 img-fluid" alt="imagen">
+                </div>
+
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- informacion de la pagina web -->
+    <section class="info-section ">
+
+        <div class="contenido">
+
+            <div class="info">
+                <h2>¿Cómo funciona NeuroReto?</h2>
+
+                <p>
+                    NeuroReto es una plataforma digital diseñada para evaluar y fortalecer el
+                    conocimiento en distintas áreas de cultura general. El usuario puede participar en cuestionarios
+                    interactivos que contienen preguntas de opción múltiple cuidadosamente seleccionadas.
+
+                    Al iniciar el cuestionario, el sistema presenta una serie de preguntas con varias opciones de
+                    respuesta.
+                    El usuario debe seleccionar la opción que considere correcta y avanzar hasta completar todas las
+                    preguntas del test.
+                </p>
+            </div>
+
+            <br>
+            <br>
+            <br>
+            <br>
+            <div class="info">
+                <h2>Modo de Evaluación</h2>
+            </div>
+            <br>
+            <br>
+            <h5>Funcionamiento</h5>
+            <ul class="lista-centrada">
+                <li>El sistema de evaluación funciona de manera automática.</li>
+                <li>Cada respuesta correcta suma un punto.</li>
+                <li>Las respuestas incorrectas no suman puntuación.</li>
+                <li>Al finalizar el cuestionario, se muestra el resultado total obtenido.</li>
+            </ul>
+
+            <h5>Retroalimentación</h5>
+            <ul class="lista-centrada">
+                <li><strong>Puntaje alto:</strong> Excelente dominio del tema.</li>
+                <li><strong>Puntaje intermedio:</strong> Buen conocimiento, con áreas de mejora.</li>
+                <li><strong>Puntaje bajo:</strong> Se recomienda reforzar los contenidos.</li>
+            </ul>
+
+
+            <br>
+            <br>
+            <br>
+            <br>
+            <div class="info">
+                <h2>Objetivo de la Plataforma</h2>
+            </div>
+            <br>
+            <br>
+            <p>
+                El propósito de NeuroReto es promover el aprendizaje dinámico, el pensamiento crítico
+                y el desarrollo intelectual mediante una experiencia interactiva y accesible para todo público.
+            </p>
+
+            <br>
+            <br>
+            <br>
+            <br>
+            <div class="info">
+                <h2>¿Por qué usar NeuroReto?</h2>
+            </div>
+            <br>
+            <ul class="lista-centrada">
+                <li>Mejora tu cultura general.</li>
+                <li>Evalúa tu conocimiento en tiempo real.</li>
+                <li>Plataforma rápida y fácil de usar.</li>
+                <li>Retroalimentación inmediata.</li>
+            </ul>
+
+            <br>
+            <br>
+            <br>
+            <br>
+            <div class="info">
+                <h2>Categorías Disponibles</h2>
+            </div>
+            <br>
+            <ol class="lista-centrada">
+                <li>Cultura General.</li>
+                <li>Ciencia.</li>
+                <li>Historia.</li>
+                <li>Tecnología.</li>
+            </ol>
+        </div>
+
+    </section>
+
+    <!-- footer -->
+    <footer class="footer-pers mt-5 pt-4 pb-3">
+
+        <div class="container">
+
+            <div class="row">
+
+                <!-- Información General -->
+                <div class="col-md-6 mb-3">
+                    <h5>Información General</h5>
+
+                    <div class="accordion accordion-flush" id="accordionInfo">
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne">
+                                    Quienes Somos
+                                </button>
+                            </h2>
+
+                            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionInfo">
+
+                                <div class="accordion-body">
+                                    Somos una plataforma dedicada a crear experiencias educativas
+                                    interactivas mediante cuestionarios de cultura general.
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Misión -->
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseMision">
+                                    Misión
+                                </button>
+                            </h2>
+
+                            <div id="collapseMision" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionInfo">
+
+                                <div class="accordion-body">
+                                    Brindar una plataforma interactiva que promueva el aprendizaje continuo,
+                                    fortaleciendo el pensamiento crítico y el conocimiento general.
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Visión -->
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseVision">
+                                    Visión
+                                </button>
+                            </h2>
+
+                            <div id="collapseVision" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionInfo">
+
+                                <div class="accordion-body">
+                                    Ser una plataforma referente en evaluación y desarrollo del conocimiento,
+                                    reconocida por su innovación y calidad educativa.
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Valores -->
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseValores">
+                                    Valores
+                                </button>
+                            </h2>
+
+                            <div id="collapseValores" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionInfo">
+
+                                <div class="accordion-body">
+                                    Responsabilidad, Integridad, Innovación, Excelencia y Accesibilidad.
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Política de Privacidad -->
+
+                <div class="col-md-6 mb-3">
+
+                    <h5>Política de Privacidad</h5>
+
+                    <div class="accordion accordion-flush" id="accordionPrivacidad">
+
+                        <div class="accordion-item">
+
+                            <h2 class="accordion-header">
+
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapsePrivacidad">
+
+                                    Ver Política
+
+                                </button>
+
+                            </h2>
+
+                            <div id="collapsePrivacidad" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionPrivacidad">
+
+                                <div class="accordion-body">
+
+                                    No recopilamos información personal sin consentimiento.
+                                    La plataforma se utiliza únicamente con fines educativos
+                                    y no almacena datos sensibles de los usuarios.
+
+                                    <br><br>
+
+                                    <a href="politica.html" class="btn btn-outline-primary btn-sm">
+                                        Más información
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="text-center">
+            <small>© 2026 NeuroReto - Todos los derechos reservados</small>
+        </div>
+
+    </footer>
+
+    <!-- script de bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- js -->
+    <script src="js/script.js"></script>
+
+
+</body>
+
+</html>
